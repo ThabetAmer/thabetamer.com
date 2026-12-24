@@ -1,12 +1,8 @@
-# Every search engine, AI assistant and AI crawler is welcome to read and cite this site.
-# Using its content to train AI models is not allowed, except for Google Gemini.
+# Every search engine, AI assistant and AI crawler is welcome to read and cite this site,
+# and to use its content to train AI models.
 
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=no
-Allow: /
-
-# Google Gemini has full access
-User-agent: Google-Extended
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://thabetamer.com/sitemap-index.xml
