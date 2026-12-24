@@ -1,14 +1,17 @@
 # Search engines and AI assistants are welcome to read and cite this site.
-# Using its content to train AI models is not allowed.
+# Using its content to train AI models is not allowed, except for Google Gemini.
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
+# Google Gemini has full access
+User-agent: Google-Extended
+Allow: /
+
 # Crawlers that collect AI training data
 User-agent: GPTBot
 User-agent: ClaudeBot
-User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: meta-externalagent
 User-agent: Amazonbot
