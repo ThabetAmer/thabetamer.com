@@ -2,7 +2,7 @@
 Name: Thabet Amer
 Role: AI & Technology Strategy Leader
 Site: https://thabetamer.com
-Location: United States
+Location: Ramallah, Palestine
 
 /* TECHNOLOGY */
 Framework: Astro
