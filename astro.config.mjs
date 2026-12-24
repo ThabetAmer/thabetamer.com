@@ -1,9 +1,13 @@
 // @ts-check
+import { execSync } from 'node:child_process';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 import cloudflare from '@astrojs/cloudflare';
+
+// The sitemap's "last changed" date: the last commit that touched the pages, so it stays true without editing.
+const lastmod = new Date(execSync('git log -1 --format=%cI -- src').toString().trim());
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,6 +23,7 @@ export default defineConfig({
 
   integrations: [
     sitemap({
+      lastmod,
       i18n: {
         defaultLocale: 'en',
         locales: {
