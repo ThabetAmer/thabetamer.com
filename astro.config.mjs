@@ -6,7 +6,8 @@ import sitemap from '@astrojs/sitemap';
 
 import cloudflare from '@astrojs/cloudflare';
 
-// The sitemap's "last changed" date: the last commit that touched the pages, so it stays true without editing.
+// The sitemap's "last changed" date: the last commit that touched src. Cloudflare builds from a shallow clone,
+// where that is always the newest commit.
 const lastmod = new Date(execSync('git log -1 --format=%cI -- src').toString().trim());
 
 // https://astro.build/config
