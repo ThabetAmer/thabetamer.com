@@ -742,7 +742,7 @@ section {
   }
   & .career {
     padding-top: 11rem;
-    & ol {
+    & .jobs {
       position: relative;
       margin-top: 4rem;
       & .r1 {
@@ -1116,7 +1116,7 @@ section {
       & h2 {
         max-width: none;
       }
-      & ol {
+      & .jobs {
         margin-top: 1.5rem;
         & .r1 {
           top: -6rem;

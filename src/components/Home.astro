@@ -186,7 +186,7 @@ const words = s.t('hero.name').split(' ');
             <article data-tags={p.tags.join(' ')}>
               <b class="node"></b>
               <time>{p.year}</time>
-              <img src={p.image} alt="" width="800" height="450" loading="lazy" />
+              <img src={p.image} srcset={p.srcset} sizes="(max-width: 615px) 78vw, 480px" alt="" width="800" height="450" loading="lazy" />
               <h3>{p.title}</h3>
               <p class="did">{`${p.role}${ui.sep}${p.client}`}</p>
               <p>{p.text}</p>
@@ -203,8 +203,9 @@ const words = s.t('hero.name').split(' ');
     </section>
     <section id="career" class="career">
       <h2>{s.t('experience.title')}</h2>
-      <ol>
+      <div class="jobs">
         <i data-via="v" class="r1"></i>
+        <ol>
         {s.jobs.map((j) => (
           <li class:list={{ founder: j.founder }}>
             <time>{j.period}</time>
@@ -224,8 +225,9 @@ const words = s.t('hero.name').split(' ');
             </div>
           </li>
         ))}
+        </ol>
         <i data-via="v" class="r2"></i>
-      </ol>
+      </div>
     </section>
     <section id="reach" class="reach">
       <h2>{s.t('globalReach.title')}</h2>

@@ -75,6 +75,10 @@ const UI = {
     closeText: 'أخبرني بما تريد أن يغيّره الذكاء الاصطناعي في عملك، أو أين تعثّر مشروعك. المكالمة الأولى مدتها 30 دقيقة.',
   },
 };
+/** Unsplash photo at a given width, in the lightest format the browser takes. */
+const photo = (src: string, w: number) =>
+  src.replace(/\?w=800&h=450&fit=crop$/, `?w=${w}&h=${Math.round((w * 9) / 16)}&fit=crop&auto=format&q=65`);
+
 /** Everything the home page shows, in one language. */
 export function site(lang: Lang) {
   const i = lang === 'ar' ? 1 : 0,
@@ -88,7 +92,8 @@ export function site(lang: Lang) {
     details: p.details?.[lang],
     tags: p.tags,
     year: p.year,
-    image: p.image,
+    image: photo(p.image, 800),
+    srcset: p.image.includes('unsplash') ? [480, 800, 1120].map((w) => `${photo(p.image, w)} ${w}w`).join(', ') : undefined,
   }));
   const used = (
     ['ai', 'strategy', 'product', 'startups', 'architecture', 'cloud', 'devops', 'ict4d', 'edtech'] as ProjectTag[]

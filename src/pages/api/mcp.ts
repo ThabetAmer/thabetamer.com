@@ -222,15 +222,19 @@ function callTool(name: string, args: Record<string, unknown>): { data?: unknown
 // MCP method handlers
 // ---------------------------------------------------------------------------
 
-function handleInitialize(id: string | number | null): Response {
+// Newest first. The server is stateless, so every version gets the same answers.
+const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'];
+
+function handleInitialize(id: string | number | null, params: Record<string, unknown>): Response {
+  const asked = params.protocolVersion as string;
   return ok(id, {
-    protocolVersion: '2025-11-25',
+    protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
     capabilities: { tools: {} },
     serverInfo: {
       name: 'thabetamer-portfolio',
       title: 'Thabet Amer Portfolio',
       version: '1.0.0',
-      description: 'Portfolio MCP server for Thabet Amer, Technical Leader & Solutions Architect.',
+      description: 'Portfolio MCP server for Thabet Amer, AI & Technology Strategy Leader.',
       websiteUrl: 'https://thabetamer.com',
     },
   });
@@ -274,6 +278,26 @@ export const POST: APIRoute = async ({ request }) => {
     return err(null, -32700, 'Parse error: request body is not valid JSON.');
   }
 
+  // Protocol version 2025-03-26 lets clients send several messages at once
+  if (Array.isArray(body)) {
+    if (!body.length || body.length > 50) return err(null, -32600, 'Invalid Request: send 1 to 50 messages.');
+    const replies = body.map(handleMessage).filter((r) => r.status === 200);
+    if (!replies.length) return new Response(null, { status: 202, headers: CORS });
+    return new Response(JSON.stringify(await Promise.all(replies.map((r) => r.json()))), {
+      headers: { 'Content-Type': 'application/json', ...CORS },
+    });
+  }
+  return handleMessage(body);
+};
+
+// No event stream and no sessions, so only POST is supported
+export const ALL: APIRoute = () =>
+  new Response(null, { status: 405, headers: { Allow: 'POST, OPTIONS', ...CORS } });
+
+function handleMessage(body: unknown): Response {
+  if (!body || typeof body !== 'object') {
+    return err(null, -32600, 'Invalid Request: expected a JSON-RPC object.');
+  }
   const rpc = body as Record<string, unknown>;
 
   if (rpc.jsonrpc !== '2.0') {
@@ -294,9 +318,10 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   switch (method) {
-    case 'initialize':   return handleInitialize(id);
+    case 'initialize':   return handleInitialize(id, params);
+    case 'ping':         return ok(id, {});
     case 'tools/list':  return handleToolsList(id);
     case 'tools/call':  return handleToolsCall(id, params);
     default:            return err(id, -32601, `Method not found: "${method}".`);
   }
-};
+}

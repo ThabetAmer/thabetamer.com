@@ -18,6 +18,10 @@
     {
       "pattern": "thabetamer.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.thabetamer.com",
+      "custom_domain": true
     }
   ]
 }
