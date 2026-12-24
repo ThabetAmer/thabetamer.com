@@ -53,8 +53,18 @@ const typeIcons = {
                 {exp.title[lang]}
               </h3>
               <p class="text-xs text-muted-foreground mt-0.5">
-                {exp.company[lang]}
+                {exp.url ? (
+                  <a
+                    href={exp.url[lang]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors"
+                  >{exp.company[lang]}</a>
+                ) : exp.company[lang]}
               </p>
+              {exp.summary && (
+                <p class="text-xs text-muted-foreground mt-1">{exp.summary[lang]}</p>
+              )}
             </div>
             <span class="text-xs text-muted-foreground font-mono flex-shrink-0 mt-0.5">
               {exp.period}

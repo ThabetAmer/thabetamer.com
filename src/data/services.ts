@@ -32,32 +32,78 @@ export const CALENDAR_URL = 'https://calendly.com/thabetamer-pt2t/30min';
 
 export const services: Service[] = [
   {
+    id: 'ai-enablement',
+    icon: 'brain',
+    title: {
+      en: 'AI Strategy & Adoption',
+      ar: 'استراتيجية الذكاء الاصطناعي وتطبيقه'
+    },
+    subtitle: {
+      en: 'Where AI pays off, and how to get there',
+      ar: 'أين يفيدك الذكاء الاصطناعي، وكيف تصل إليه'
+    },
+    detail: {
+      en: 'Choose the use cases worth funding, set the roadmap and the guardrails, then take AI into production with your team. (AWS-certified.)',
+      ar: 'اختيار حالات الاستخدام التي تستحق الاستثمار، ووضع خارطة الطريق والضوابط، ثم نقل الذكاء الاصطناعي إلى الإنتاج مع فريقك. (معتمد من AWS.)'
+    },
+    subservices: {
+      en: [
+        'Use-case discovery & prioritization',
+        'AI roadmap & build-or-buy decisions',
+        'AI guardrails & governance',
+        'LLM integration & RAG systems',
+        'AI agents & agentic workflows',
+        'Prompt engineering & evaluation',
+        'AI tooling & workflow adoption',
+        'Team upskilling & enablement'
+      ],
+      ar: [
+        'اكتشاف حالات الاستخدام وترتيب أولوياتها',
+        'خارطة الطريق وقرار البناء أو الشراء',
+        'ضوابط وحوكمة الذكاء الاصطناعي',
+        'دمج نماذج اللغة وأنظمة RAG',
+        'وكلاء الذكاء الاصطناعي وسير العمل الوكيلي',
+        'هندسة وتقييم الموجهات',
+        'تبنّي أدوات وسير عمل الذكاء الاصطناعي',
+        'تأهيل الفريق ورفع المهارات'
+      ]
+    },
+    engagement: {
+      en: 'Project · Retainer',
+      ar: 'مشروع · احتفاظ'
+    },
+    ctaLabel: {
+      en: 'Book a call',
+      ar: 'احجز مكالمة'
+    }
+  },
+  {
     id: 'fractional-leadership',
     icon: 'rocket',
     title: {
-      en: 'Fractional / Interim Tech Leadership',
-      ar: 'القيادة التقنية بنظام جزئي'
+      en: 'Technology Strategy & Fractional CTO',
+      ar: 'الاستراتيجية التقنية والمدير التقني بدوام جزئي'
     },
     subtitle: {
       en: 'Senior leadership without a full-time hire',
       ar: 'قيادة عليا دون توظيف دائم'
     },
     detail: {
-      en: 'Senior engineering leadership, part-time: CTO, Head of Engineering, or Technical PM without a full-time hire.',
-      ar: 'قيادة هندسية عليا بدوام جزئي: دور مدير تقني أو رئيس هندسة دون توظيف دائم.'
+      en: 'Senior technology leadership, part-time: strategy, roadmap and team, as your CTO, Head of Engineering or Technical PM.',
+      ar: 'قيادة تقنية عليا بدوام جزئي: الاستراتيجية وخارطة الطريق والفريق، بدور مدير تقني أو رئيس هندسة أو مدير مشاريع تقنية.'
     },
     subservices: {
       en: [
-        'Interim CTO / Head of Engineering',
         'Technical strategy & roadmaps',
+        'Interim CTO / Head of Engineering',
         'Team scaling & org design',
         'Vendor & contract negotiation',
         'Architecture & stack decisions',
         'Hiring & technical interviewing'
       ],
       ar: [
-        'مدير تقني / رئيس هندسة مؤقت',
         'الاستراتيجية التقنية وخرائط الطريق',
+        'مدير تقني / رئيس هندسة مؤقت',
         'توسيع الفرق وتصميم الهيكل',
         'التفاوض مع الموردين والعقود',
         'قرارات البنية والحزمة التقنية',
@@ -74,11 +120,53 @@ export const services: Service[] = [
     }
   },
   {
+    id: 'advisor-board',
+    icon: 'compass',
+    title: {
+      en: 'Board, Investor & Diligence Advisory',
+      ar: 'استشارات مجالس الإدارة والمستثمرين'
+    },
+    subtitle: {
+      en: 'A technical view before you commit',
+      ar: 'رأي تقني قبل أن تلتزم'
+    },
+    detail: {
+      en: 'Guidance on technology and AI for investors, accelerators, and boards.',
+      ar: 'إرشاد في التقنية والذكاء الاصطناعي للمستثمرين والمسرّعات ومجالس الإدارة.'
+    },
+    subservices: {
+      en: [
+        'Technical due diligence',
+        'Board & investor advisory',
+        'Architecture review & audits',
+        'Accelerator mentorship',
+        'Technology & AI risk assessment',
+        'Scale & security readiness'
+      ],
+      ar: [
+        'العناية التقنية الواجبة',
+        'استشارات مجالس الإدارة والمستثمرين',
+        'مراجعة وتدقيق البنية',
+        'إرشاد المسرّعات',
+        'تقييم مخاطر التقنية والذكاء الاصطناعي',
+        'جاهزية التوسع والأمان'
+      ]
+    },
+    engagement: {
+      en: 'Retainer · Day-rate',
+      ar: 'احتفاظ · باليوم'
+    },
+    ctaLabel: {
+      en: 'Book a call',
+      ar: 'احجز مكالمة'
+    }
+  },
+  {
     id: 'startup-advisory',
     icon: 'target',
     title: {
-      en: 'Startup & Product Advisory',
-      ar: 'استشارات الشركات الناشئة والمنتجات'
+      en: 'Startup & Product Strategy',
+      ar: 'استراتيجية الشركات الناشئة والمنتجات'
     },
     subtitle: {
       en: 'From idea to fundable product',
@@ -116,90 +204,6 @@ export const services: Service[] = [
     }
   },
   {
-    id: 'cloud-devops',
-    icon: 'cloud',
-    title: {
-      en: 'Cloud & DevOps Architecture',
-      ar: 'هندسة السحابة و DevOps'
-    },
-    subtitle: {
-      en: 'Scalable infrastructure, modern delivery',
-      ar: 'بنية قابلة للتوسع وتسليم حديث'
-    },
-    detail: {
-      en: 'Resilient cloud architecture and modern delivery, with measurable results.',
-      ar: 'بنية سحابية مرنة وعمليات تسليم حديثة بنتائج قابلة للقياس.'
-    },
-    subservices: {
-      en: [
-        'AWS solution architecture',
-        'Kubernetes & containers',
-        'CI/CD pipeline design',
-        'Infrastructure-as-Code (Terraform)',
-        'Cloud cost optimization',
-        'Observability & monitoring'
-      ],
-      ar: [
-        'هندسة حلول AWS',
-        'Kubernetes وتنسيق الحاويات',
-        'تصميم خطوط CI/CD',
-        'البنية التحتية ككود (Terraform)',
-        'تحسين تكاليف السحابة',
-        'المراقبة والرصد'
-      ]
-    },
-    engagement: {
-      en: 'Project-based',
-      ar: 'حسب المشروع'
-    },
-    ctaLabel: {
-      en: 'Request a proposal',
-      ar: 'اطلب عرضاً'
-    }
-  },
-  {
-    id: 'ai-enablement',
-    icon: 'brain',
-    title: {
-      en: 'AI Enablement',
-      ar: 'تمكين الذكاء الاصطناعي'
-    },
-    subtitle: {
-      en: 'AI in production, done right',
-      ar: 'ذكاء اصطناعي في الإنتاج بإتقان'
-    },
-    detail: {
-      en: 'Adopt AI in production, from tooling to team enablement. (AWS-certified.)',
-      ar: 'تبنّي الذكاء الاصطناعي في الإنتاج، من الأدوات إلى تأهيل الفريق. (معتمد من AWS.)'
-    },
-    subservices: {
-      en: [
-        'AI tooling & workflow adoption',
-        'LLM integration & RAG systems',
-        'AI guardrails & governance',
-        'Team upskilling & enablement',
-        'Use-case discovery',
-        'Prompt engineering & evaluation'
-      ],
-      ar: [
-        'تبنّي أدوات وسير عمل الذكاء الاصطناعي',
-        'دمج نماذج اللغة وأنظمة RAG',
-        'ضوابط وحوكمة الذكاء الاصطناعي',
-        'تأهيل الفريق ورفع المهارات',
-        'اكتشاف حالات الاستخدام',
-        'هندسة وتقييم الموجهات'
-      ]
-    },
-    engagement: {
-      en: 'Project · Retainer',
-      ar: 'مشروع · احتفاظ'
-    },
-    ctaLabel: {
-      en: 'Book a call',
-      ar: 'احجز مكالمة'
-    }
-  },
-  {
     id: 'training-workshops',
     icon: 'users',
     title: {
@@ -207,8 +211,8 @@ export const services: Service[] = [
       ar: 'التدريب وورش العمل'
     },
     subtitle: {
-      en: 'Upskill your team, in English or Arabic',
-      ar: 'طوّر مهارات فريقك بالعربية أو الإنجليزية'
+      en: 'Practical AI and leadership, in English or Arabic',
+      ar: 'ذكاء اصطناعي تطبيقي وقيادة، بالعربية أو الإنجليزية'
     },
     detail: {
       en: 'Hands-on, practitioner-led workshops for engineers and leaders, delivered in English or Arabic.',
@@ -239,6 +243,48 @@ export const services: Service[] = [
     engagement: {
       en: 'Training cohort',
       ar: 'دورة تدريبية'
+    },
+    ctaLabel: {
+      en: 'Request a proposal',
+      ar: 'اطلب عرضاً'
+    }
+  },
+  {
+    id: 'cloud-devops',
+    icon: 'cloud',
+    title: {
+      en: 'Cloud & DevOps Architecture',
+      ar: 'هندسة السحابة و DevOps'
+    },
+    subtitle: {
+      en: 'The foundation your products and AI run on',
+      ar: 'الأساس الذي تعمل عليه منتجاتك وأنظمة الذكاء الاصطناعي'
+    },
+    detail: {
+      en: 'Resilient cloud architecture and modern delivery, with measurable results.',
+      ar: 'بنية سحابية مرنة وعمليات تسليم حديثة بنتائج قابلة للقياس.'
+    },
+    subservices: {
+      en: [
+        'AWS solution architecture',
+        'Kubernetes & containers',
+        'CI/CD pipeline design',
+        'Infrastructure-as-Code (Terraform)',
+        'Cloud cost optimization',
+        'Observability & monitoring'
+      ],
+      ar: [
+        'هندسة حلول AWS',
+        'Kubernetes وتنسيق الحاويات',
+        'تصميم خطوط CI/CD',
+        'البنية التحتية ككود (Terraform)',
+        'تحسين تكاليف السحابة',
+        'المراقبة والرصد'
+      ]
+    },
+    engagement: {
+      en: 'Project-based',
+      ar: 'حسب المشروع'
     },
     ctaLabel: {
       en: 'Request a proposal',
@@ -285,48 +331,6 @@ export const services: Service[] = [
     ctaLabel: {
       en: 'Request a proposal',
       ar: 'اطلب عرضاً'
-    }
-  },
-  {
-    id: 'advisor-board',
-    icon: 'compass',
-    title: {
-      en: 'Technical Advisor / Board / Diligence',
-      ar: 'مستشار تقني / مجلس إدارة / عناية واجبة'
-    },
-    subtitle: {
-      en: 'Guidance for investors & boards',
-      ar: 'إرشاد للمستثمرين ومجالس الإدارة'
-    },
-    detail: {
-      en: 'Technical guidance for investors, accelerators, and boards.',
-      ar: 'إرشاد تقني للمستثمرين والمسرّعات ومجالس الإدارة.'
-    },
-    subservices: {
-      en: [
-        'Technical due diligence',
-        'Board & investor advisory',
-        'Architecture review & audits',
-        'Accelerator mentorship',
-        'Tech risk assessment',
-        'Scale & security readiness'
-      ],
-      ar: [
-        'العناية التقنية الواجبة',
-        'استشارات مجالس الإدارة والمستثمرين',
-        'مراجعة وتدقيق البنية',
-        'إرشاد المسرّعات',
-        'تقييم المخاطر التقنية',
-        'جاهزية التوسع والأمان'
-      ]
-    },
-    engagement: {
-      en: 'Retainer · Day-rate',
-      ar: 'احتفاظ · باليوم'
-    },
-    ctaLabel: {
-      en: 'Book a call',
-      ar: 'احجز مكالمة'
     }
   }
 ];

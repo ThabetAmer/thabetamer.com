@@ -5,7 +5,7 @@ export type BilingualText = {
 };
 
 // Project tags for filtering
-export type ProjectTag = 'product' | 'architecture' | 'cloud' | 'ai' | 'devops' | 'startups' | 'saas' | 'edtech' | 'agritech' | 'ict4d' | 'gov';
+export type ProjectTag = 'strategy' | 'product' | 'architecture' | 'cloud' | 'ai' | 'devops' | 'startups' | 'saas' | 'edtech' | 'agritech' | 'ict4d' | 'gov';
 
 // Location definition for map markers
 export interface WorkLocation {
@@ -153,6 +153,82 @@ export const locations: WorkLocation[] = [
 export const work: WorkItem[] = [
   // ===== PORTFOLIO ITEMS (showInPortfolio: true) =====
   {
+    id: 'venda',
+    showInPortfolio: true,
+    showOnMap: false,
+    image: '/images/projects/venda.webp',
+    title: { en: 'Venda Dental Platform', ar: 'منصة Venda لطب الأسنان' },
+    client: { en: 'Venda', ar: 'Venda' },
+    role: { en: 'Co-founder & CPTO', ar: 'شريك مؤسس ورئيس المنتجات والتقنية' },
+    description: {
+      en: 'Multi-vendor marketplace and professional community for dentistry, bringing supplies, courses, events, and professional profiles together in one platform.',
+      ar: 'سوق إلكتروني متعدد الموردين ومجتمع مهني لطب الأسنان، يجمع المستلزمات والدورات والفعاليات والملفات المهنية في منصة واحدة.'
+    },
+    details: {
+      en: 'A Kawkaba venture. Lead product, commercial, and technical delivery from concept to launch, including the business model, vendor onboarding, and go-to-market plan. Built on AWS with Medusa.js and Next.js, using AI agent workflows for discovery, architecture and documentation.',
+      ar: 'أحد مشاريع كوكبة. قيادة المنتج والجانبين التجاري والتقني من الفكرة إلى الإطلاق، بما في ذلك نموذج العمل وانضمام الموردين وخطة دخول السوق. المنصة مبنية على AWS باستخدام Medusa.js وNext.js، مع وكلاء ذكاء اصطناعي في الاستكشاف وتصميم البنية والتوثيق.'
+    },
+    tags: ['ai', 'strategy', 'startups', 'product', 'architecture'],
+    year: '2025',
+    locationIds: []
+  },
+  {
+    id: 'souktel',
+    showInPortfolio: true,
+    showOnMap: true,
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=450&fit=crop',
+    title: { en: 'Omnichannel/M&E Platforms', ar: 'منصات Omni/M&E' },
+    client: { en: 'Souktel', ar: 'سوقتل' },
+    role: { en: 'Deputy CTO', ar: 'نائب المدير التقني' },
+    description: {
+      en: 'Digital platform development for Souktel, delivering innovative technology solutions for mobile and web applications.',
+      ar: 'تطوير منصات Omni/M&E لسوقتل، تقديم حلول تقنية مبتكرة لتطبيقات الهاتف والويب.'
+    },
+    details: {
+      en: 'Directed technology strategy for 5+ large-scale digital solutions across the Middle East and Africa, and led a team of 20+ engineers.',
+      ar: 'توجيه الاستراتيجية التقنية لأكثر من 5 حلول رقمية واسعة النطاق في الشرق الأوسط وأفريقيا، وقيادة فريق يضم أكثر من 20 مهندسًا.'
+    },
+    tags: ['strategy', 'startups', 'product', 'devops', 'ict4d', 'architecture'],
+    year: '2022',
+    locationIds: ['usa-east']
+  },
+  {
+    id: 'mercy-corps-wit',
+    showInPortfolio: true,
+    showOnMap: true,
+    image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&h=450&fit=crop',
+    title: { en: 'Water Innovation Technologies (WIT)', ar: 'تقنيات المياه المبتكرة (WIT)' },
+    client: { en: 'Mercy Corps', ar: 'ميرسي كوربس' },
+    role: { en: 'Technical Consultant', ar: 'استشاري تقني' },
+    description: {
+      en: 'Loan management system for a water programme in Jordan, with e-wallet payments and AI used for predictions.',
+      ar: 'نظام لإدارة القروض ضمن برنامج للمياه في الأردن، مع الدفع عبر المحافظ الإلكترونية وذكاء اصطناعي للتنبؤ.'
+    },
+    tags: ['ai', 'ict4d', 'product'],
+    year: '2022',
+    locationIds: ['jordan']
+  },
+  {
+    id: 'startup-systems',
+    showInPortfolio: true,
+    showOnMap: true,
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=450&fit=crop',
+    title: { en: 'Early-Stage Startup Systems', ar: 'أنظمة الشركات الناشئة' },
+    client: { en: 'Multiple Startups', ar: 'شركات ناشئة متعددة' },
+    role: { en: 'Cloud & DevOps Architect', ar: 'مهندس السحابة' },
+    description: {
+      en: 'System architecture design and CI/CD automation for multiple early-stage platforms.',
+      ar: 'تصميم هندسة الأنظمة وأتمتة CI/CD لمنصات ناشئة متعددة.'
+    },
+    details: {
+      en: 'Designed and implemented scalable, secure cloud systems on AWS for 4+ startups. Architected automated development processes via CI/CD pipelines. Mentored startup engineering teams and advised founders on business model, MVP scope and go-to-market.',
+      ar: 'تصميم وتنفيذ أنظمة سحابية قابلة للتوسع وآمنة على AWS لأكثر من 4 شركات ناشئة، مع إرشاد فرقها الهندسية وتقديم المشورة للمؤسسين في نموذج العمل ونطاق المنتج الأولي ودخول السوق.'
+    },
+    tags: ['strategy', 'startups', 'cloud', 'architecture', 'devops'],
+    year: '2022',
+    locationIds: ['palestine', 'lebanon']
+  },
+  {
     id: 'nft-co',
     showInPortfolio: true,
     showOnMap: true,
@@ -171,22 +247,6 @@ export const work: WorkItem[] = [
     tags: ['startups', 'devops'],
     year: '2024',
     locationIds: ['usa-west']
-  },
-  {
-    id: 'souktel',
-    showInPortfolio: true,
-    showOnMap: true,
-    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=450&fit=crop',
-    title: { en: 'Omnichannel/M&E Platforms', ar: 'منصات Omni/M&E' },
-    client: { en: 'Souktel', ar: 'سوقتل' },
-    role: { en: 'Deputy CTO', ar: 'قائد تقني' },
-    description: {
-      en: 'Digital platform development for Souktel, delivering innovative technology solutions for mobile and web applications.',
-      ar: 'تطوير منصات Omni/M&E لسوقتل، تقديم حلول تقنية مبتكرة لتطبيقات الهاتف والويب.'
-    },
-    tags: ['startups', 'product', 'devops', 'ict4d', 'architecture'],
-    year: '2022',
-    locationIds: ['usa-east']
   },
   {
     id: 'aidkonekt',
@@ -309,26 +369,6 @@ export const work: WorkItem[] = [
     locationIds: ['malawi']
   },
   {
-    id: 'startup-systems',
-    showInPortfolio: true,
-    showOnMap: true,
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=450&fit=crop',
-    title: { en: 'Early-Stage Startup Systems', ar: 'أنظمة الشركات الناشئة' },
-    client: { en: 'Multiple Startups', ar: 'شركات ناشئة متعددة' },
-    role: { en: 'Cloud & DevOps Architect', ar: 'مهندس السحابة' },
-    description: {
-      en: 'System architecture design and CI/CD automation for multiple early-stage platforms.',
-      ar: 'تصميم هندسة الأنظمة وأتمتة CI/CD لمنصات ناشئة متعددة.'
-    },
-    details: {
-      en: 'Designed and implemented scalable, secure cloud systems on AWS for 4+ startups. Architected automated development processes via CI/CD pipelines. Provided technical mentorship to startup engineering teams.',
-      ar: 'تصميم وتنفيذ أنظمة سحابية قابلة للتوسع وآمنة على AWS لأكثر من 4 شركات ناشئة.'
-    },
-    tags: ['startups', 'cloud', 'architecture', 'devops'],
-    year: '2022',
-    locationIds: ['palestine', 'lebanon']
-  },
-  {
     id: 'ibtci-me',
     showInPortfolio: true,
     showOnMap: true,
@@ -445,19 +485,6 @@ export const work: WorkItem[] = [
     locationIds: ['usa-mid']
   },
   {
-    id: 'hunter-douglas',
-    showInPortfolio: true,
-    showOnMap: true,
-    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=450&fit=crop',
-    title: { en: 'Enterprise Solutions', ar: 'حلول مؤسسية' },
-    client: { en: 'Hunter Douglas', ar: 'هنتر دوغلاس' },
-    role: { en: 'DevOps Consultant', ar: 'استشاري' },
-    description: { en: 'Enterprise solutions and technology consulting.', ar: 'حلول مؤسسية واستشارات تقنية.' },
-    tags: ['devops'],
-    year: '2025',
-    locationIds: ['usa-east']
-  },
-  {
     id: 'obi',
     showInPortfolio: false,
     showOnMap: true,
@@ -484,17 +511,17 @@ export const work: WorkItem[] = [
     locationIds: ['austria']
   },
   {
-    id: 'mercy-corps-wit',
+    id: 'hunter-douglas',
     showInPortfolio: true,
     showOnMap: true,
-    image: 'https://images.unsplash.com/photo-1473445730015-841f29a9490b?w=800&h=450&fit=crop',
-    title: { en: 'WIT - Water Irrigation Tech', ar: 'تقنية ري المياه' },
-    client: { en: 'Mercy Corps', ar: 'ميرسي كوربس' },
-    role: { en: 'Technical Consultant', ar: 'استشاري تقني' },
-    description: { en: 'Water irrigation technology solutions.', ar: 'حلول تقنية ري المياه.' },
-    tags: ['ict4d', 'product'],
-    year: '2022',
-    locationIds: ['jordan']
+    image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=450&fit=crop',
+    title: { en: 'Enterprise Solutions', ar: 'حلول مؤسسية' },
+    client: { en: 'Hunter Douglas', ar: 'هنتر دوغلاس' },
+    role: { en: 'DevOps Consultant', ar: 'استشاري' },
+    description: { en: 'Enterprise solutions and technology consulting.', ar: 'حلول مؤسسية واستشارات تقنية.' },
+    tags: ['devops'],
+    year: '2025',
+    locationIds: ['usa-east']
   },
   {
     id: 'bisan-systems',

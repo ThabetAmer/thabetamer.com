@@ -1,17 +1,25 @@
 # Thabet Amer - Full Profile
 
 ## Overview
-Thabet Amer is a technical leader, solutions architect, and co-founder with 15+ years of experience spanning software engineering, cloud infrastructure, DevOps, product management, and startup leadership. Based in the US, working globally across the Middle East, Africa, South Asia, and Europe.
+Thabet Amer is an AI and technology strategy leader who helps companies decide where AI is worth the investment, sets the technology strategy around it, and leads the teams that deliver it. 15+ years in product, cloud and software delivery, with a computer engineering degree and an MBA in strategic management. Founder of Kawkaba and co-founder of Venda. Based in the US, working globally across the Middle East, Africa, South Asia, and Europe.
 
 ---
 
 ## Experience Timeline
 
-### Co-founder - Stealth Medtech Startup (2025 - Present)
+### Founder - Kawkaba (2026 - Present)
 Type: Founder
+Website: https://kawkaba.co
+Software, AI and venture company in Palestine.
+
+### Co-founder & Chief Product & Technology Officer (CPTO) - Venda (2025 - Present)
+Type: Founder
+Website: https://venda.dental
+A Kawkaba venture: dental marketplace and professional community.
 
 ### CTO, Tech Manager, Tech Lead - Startups & Innovative Mid-size (2018 - Present)
 Type: Leadership
+Technology strategy and advice for 10+ early-stage startups, from pre-seed to Series A.
 
 ### Project & Product Manager - Innovative Startups (2020 - Present)
 Type: Leadership
@@ -28,6 +36,13 @@ Type: Technical
 ---
 
 ## Projects Portfolio
+
+### Venda Dental Platform (2025)
+- Client: Venda
+- Role: Co-founder & CPTO
+- Description: Multi-vendor marketplace and professional community for dentistry, bringing supplies, courses, events, and professional profiles together in one platform.
+- Details: A Kawkaba venture. Lead product, commercial, and technical delivery from concept to launch, including the business model, vendor onboarding, and go-to-market plan. Built on AWS with Medusa.js and Next.js, using AI agent workflows for discovery, architecture and documentation.
+- Tags: ai, strategy, startups, product, architecture
 
 ### Peanut Posse Platform (2025)
 - Client: Apricot International
@@ -114,7 +129,8 @@ Type: Technical
 - Client: Souktel
 - Role: Deputy CTO
 - Description: Digital platform development for Souktel, delivering innovative technology solutions for mobile and web applications.
-- Tags: startups, product, devops, ict4d, architecture
+- Details: Directed technology strategy for 5+ large-scale digital solutions across the Middle East and Africa, and led a team of 20+ engineers.
+- Tags: strategy, startups, product, devops, ict4d, architecture
 - Location: United States (East)
 
 ### Ahlan Simsim Platform (2022)
@@ -136,15 +152,15 @@ Type: Technical
 - Client: Multiple Startups
 - Role: Cloud & DevOps Architect
 - Description: System architecture design and CI/CD automation for multiple early-stage platforms.
-- Details: Designed and implemented scalable, secure cloud systems on AWS for 4+ startups.
-- Tags: startups, cloud, architecture, devops
+- Details: Designed and implemented scalable, secure cloud systems on AWS for 4+ startups. Mentored startup engineering teams and advised founders on business model, MVP scope and go-to-market.
+- Tags: strategy, startups, cloud, architecture, devops
 - Locations: Palestine, Lebanon
 
-### WIT - Water Irrigation Tech (2022)
+### Water Innovation Technologies - WIT (2022)
 - Client: Mercy Corps
 - Role: Technical Consultant
-- Description: Water irrigation technology solutions.
-- Tags: ict4d, product
+- Description: Loan management system for a water programme in Jordan, with e-wallet payments and AI used for predictions.
+- Tags: ai, ict4d, product
 - Location: Jordan
 
 ### IQVIA DevSecOps Modernization (2020)
@@ -180,14 +196,26 @@ Type: Technical
 ## Education
 
 ### Indiana University of Pennsylvania (IUP)
-- Field: Computer Science / Information Technology
+- Degree: Master of Business Administration (MBA), Strategic Management
 
 ### Birzeit University
-- Field: Computer Science / Information Technology
+- Degree: Bachelor of Science (BSc), Computer Engineering
+
+---
+
+## Services
+- AI Strategy & Adoption
+- Technology Strategy & Fractional CTO
+- Board, Investor & Diligence Advisory
+- Startup & Product Strategy
+- Training & Workshops (English or Arabic)
+- Cloud & DevOps Architecture
+- ICT4D / Development-Sector Tech
 
 ---
 
 ## Technical Skills
+AI: Use-case discovery, AI governance and guardrails, LLM integration, RAG, AI agents, prompt evaluation
 Cloud & Infrastructure: AWS, Kubernetes, Docker, Terraform, Helm, CDK
 CI/CD: CircleCI, GitHub Actions, Jenkins, GitLab CI
 DevOps: Infrastructure as Code, Container Orchestration, DevSecOps

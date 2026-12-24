@@ -1,0 +1,324 @@
+---
+import type { Lang } from '../i18n/ui';
+import Icon from './Icon.astro';
+import { site } from '../data/home';
+import { grid, GRID_W, GRID_H } from '../data/map-grid';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const s = site(lang),
+  { ui } = s;
+// The world map: one round dot per grid cell
+const dots = (f: (c: string) => boolean) => grid.flatMap((r, y) => [...r].map((c, x) => (f(c) ? `M${x} ${y}h0` : ''))).join('');
+const xy = (p: { x: number; y: number }) => [p.x * (GRID_W + 1) - 1, p.y * (GRID_H + 1) - 1];
+const home = s.places.find((p) => p.id === 'palestine')!,
+  [hx, hy] = xy(home);
+// A curve from Palestine to each country with work
+const arc = (p: { x: number; y: number }) => {
+  const [x, y] = xy(p),
+    d = Math.hypot(x - hx, y - hy);
+  return `M${hx} ${hy}Q${(hx + x) / 2} ${Math.min(hy, y) - d * 0.28} ${x} ${y}`;
+};
+const mine = s.jobs.filter((j) => j.founder);
+const words = s.t('hero.name').split(' ');
+---
+
+<a class="skip btn" href="#services">
+  {ui.skip}
+</a>
+<header>
+  <a class="mark" href="#top">
+    {s.t('hero.name')}
+  </a>
+  <nav>
+    {s.nav.map((n) => (
+      <a href={`#${n.id}`}>{n.name}</a>
+    ))}
+  </nav>
+  <div class="tools">
+    <a class="lang" href={ui.otherHref} lang={lang === 'ar' ? 'en' : 'ar'}>
+      {ui.other}
+    </a>
+    <button data-theme aria-label={ui.theme}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" />
+        <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+      </svg>
+    </button>
+    <details class="menu">
+      <summary>{ui.menu}</summary>
+      <div>
+        {s.nav.map((n) => (
+          <a href={`#${n.id}`}>{n.name}</a>
+        ))}
+      </div>
+    </details>
+    <a class="btn small" href={s.CALENDAR_URL} target="_blank" rel="noopener">
+      {ui.book}
+    </a>
+  </div>
+</header>
+<div class="route" id="top">
+  <svg class="line" aria-hidden="true">
+    <circle r="9" />
+  </svg>
+  <main>
+    <section class="hero">
+      <div class="say">
+        <h1>
+          {words.map((w) => (
+            <span>{w} </span>
+          ))}
+        </h1>
+        <p class="role">{s.t('hero.tagline')}</p>
+        <p class="bio">{s.t('hero.bio')}</p>
+        <div class="acts">
+          <a class="btn" href={s.CALENDAR_URL} target="_blank" rel="noopener">
+            {ui.book}
+          </a>
+          <a class="btn line-btn" href="#work">
+            {s.t('nav.portfolio')}
+          </a>
+        </div>
+      </div>
+      <div class="face">
+        <canvas data-portrait="300" role="img" aria-label={s.t('hero.name')}></canvas>
+      </div>
+      <i data-via="h" class="v1"></i>
+      <i data-via="h" class="v2"></i>
+    </section>
+    <section class="brands">
+      <h2>{s.t('brands.title')}</h2>
+      <ul>
+        {s.brands.map((b) => (
+          <li>
+            <a href={b.url} target="_blank" rel="noopener">
+              {b.logo ? (
+                <img src={b.logo.src} alt={b.name} width={b.logo.width} height={b.logo.height} loading="lazy" />
+              ) : (
+                <b lang="en">{b.name}</b>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="ventures">
+      <h2 class="sr">{ui.ventures}</h2>
+      <i data-via="v" class="v3"></i>
+      <i data-via="v" class="v4"></i>
+      {mine.map((j) => (
+        <a href={j.url} target="_blank" rel="noopener">
+          <h3>
+            {j.company} <Icon name="arrow-up-right" class="out" />
+          </h3>
+          <p>{j.summary}</p>
+          <p class="did">{`${j.title}${ui.sep}${j.period}`}</p>
+        </a>
+      ))}
+    </section>
+    <section id="services" class="services">
+      <div class="top">
+        <h2>{ui.services}</h2>
+        <p>{ui.facts}</p>
+      </div>
+      <div class="list">
+        <i data-via="v" class="r1"></i>
+        {s.services.map((v, n) => (
+          <details name="svc" open={n === 0}>
+            <summary>
+              <b class="node"></b>
+              <div>
+                <h3>{v.title}</h3>
+                <p>{v.sub}</p>
+              </div>
+              <Icon name="chevron-down" class="ch" />
+            </summary>
+            <div class="in">
+              <p>{v.detail}</p>
+              <ul>
+                {v.list.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+              <p class="how">{v.how}</p>
+              <a href={s.CALENDAR_URL} target="_blank" rel="noopener">
+                {v.cta}
+              </a>
+            </div>
+          </details>
+        ))}
+        <i data-via="v" class="r2"></i>
+      </div>
+    </section>
+    <section id="work" class="work">
+      <i data-via="v" class="v7"></i>
+      <div class="pad">
+        <h2>{s.t('portfolio.title')}</h2>
+        <div class="bar">
+          <div class="chips">
+            <button data-filter="all" aria-pressed="true">
+              {ui.all}
+            </button>
+            {s.filters.map((f) => (
+              <button data-filter={f.id} aria-pressed="false">
+                {f.name}
+              </button>
+            ))}
+          </div>
+          <div class="steps">
+            <button data-step="-1" aria-label={ui.prev}>
+              <Icon name="arrow-right" class="prev" />
+            </button>
+            <button data-step="1" aria-label={ui.next}>
+              <Icon name="arrow-right" class="next" />
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="rail">
+        <i data-via="v" class="v8"></i>
+        <div class="strip" tabindex="0" role="group" aria-label={s.t('portfolio.title')}>
+          {s.projects.map((p) => (
+            <article data-tags={p.tags.join(' ')}>
+              <b class="node"></b>
+              <time>{p.year}</time>
+              <img src={p.image} alt="" width="800" height="450" loading="lazy" />
+              <h3>{p.title}</h3>
+              <p class="did">{`${p.role}${ui.sep}${p.client}`}</p>
+              <p>{p.text}</p>
+              {p.details && (
+                <details class="more">
+                  <summary>{ui.more}</summary>
+                  <p>{p.details}</p>
+                </details>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section id="career" class="career">
+      <h2>{s.t('experience.title')}</h2>
+      <ol>
+        <i data-via="v" class="r1"></i>
+        {s.jobs.map((j) => (
+          <li class:list={{ founder: j.founder }}>
+            <time>{j.period}</time>
+            <b class="node"></b>
+            <div>
+              <h3>{j.title}</h3>
+              <p>
+                {j.url ? (
+                  <a href={j.url} target="_blank" rel="noopener">
+                    {j.company}
+                  </a>
+                ) : (
+                  j.company
+                )}
+              </p>
+              {j.summary && <p>{j.summary}</p>}
+            </div>
+          </li>
+        ))}
+        <i data-via="v" class="r2"></i>
+      </ol>
+    </section>
+    <section id="reach" class="reach">
+      <h2>{s.t('globalReach.title')}</h2>
+      <div class="map" dir="ltr">
+        <i data-via="v" class="above" style={`left:${home.x * 100}%`}></i>
+        <svg viewBox={`-1 -1 ${GRID_W + 1} ${GRID_H + 1}`} fill="none" stroke-linecap="round" stroke-width=".5" aria-hidden="true">
+          <path stroke="var(--land)" d={dots((c) => c === 'l')} />
+          <path stroke="var(--fg)" stroke-width=".66" d={dots((c) => c !== 'l' && c !== '.')} />
+          <g class="arcs">
+            {s.places
+              .filter((p) => p !== home)
+              .map((p, i) => (
+                <path pathLength="1" data-arc={p.id} style={`--i:${i}`} d={arc(p)} />
+              ))}
+          </g>
+        </svg>
+        <i data-via="v" class="home" style={`left:${home.x * 100}%;top:${home.y * 100}%`}></i>
+      </div>
+      <div class="after">
+        <i data-via="v" class="v12"></i>
+      </div>
+      <div class="where">
+        <div class="info" data-info aria-live="polite"></div>
+        <div>
+          <p>{ui.pick}</p>
+          <div class="names">
+            {s.places.map((p) => (
+              <button data-place={p.id} data-work={JSON.stringify(p.work)} aria-pressed="false">
+                {p.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="credentials" class="creds">
+      <h2>{s.t('credentials.title')}</h2>
+      <ul>
+        {[
+          ...s.certs.map((c) => ({ ...c, line: `${c.by}${ui.sep}${c.year}` })),
+          ...s.schools.map((c) => ({ ...c, line: c.field ? `${c.field}${ui.sep}${c.by}` : c.by })),
+        ].map((c) => (
+          <li>
+            <img src={c.img} alt="" width="56" height="56" loading="lazy" />
+            <div>
+              <h3>
+                {c.url ? (
+                  <a href={c.url} target="_blank" rel="noopener">
+                    {c.name}
+                  </a>
+                ) : (
+                  c.name
+                )}
+              </h3>
+              <p>{c.line}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <h2>{s.t('writing.title')}</h2>
+      <ul class="write">
+        {s.articles.map((a) => (
+          <li>
+            {a.url ? <a href={a.url}>{a.title}</a> : <span>{a.title}</span>}
+            <time>{a.year}</time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <footer id="contact">
+    <h2>{ui.close}</h2>
+    <p>{ui.closeText}</p>
+    <a class="final" data-via="ring" href={s.CALENDAR_URL} target="_blank" rel="noopener">
+      {ui.book}
+    </a>
+    <ul>
+      <li>
+        <a data-mail href="#">
+          Email
+        </a>
+      </li>
+      {s.links.map(([n, h]) => (
+        <li>
+          <a href={h} target="_blank" rel="noopener">
+            {n}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </footer>
+</div>
+<script>
+  import '../scripts/home.ts';
+  import '../scripts/line.ts';
+</script>

@@ -1,38 +1,41 @@
 # Project: thabetamer.com
 
-Personal portfolio site for Thabet Amer — Technical Leader & Solutions Architect.
+Personal site for Thabet Amer — AI & technology strategy leader.
 
 ## Stack
 
 - **Framework:** Astro 5 (SSR on Cloudflare via `@astrojs/cloudflare`)
-- **Styling:** Tailwind CSS v4 (via `@tailwindcss/vite` plugin, no `tailwind.config` — config lives in `src/styles/global.css` under `@theme inline`)
-- **Interactive islands:** React 19 (`@astrojs/react`), used sparingly with `client:visible` or `client:load`
+- **Styling:** plain CSS with nesting in `src/styles/site.css` (tokens at the top)
+- **Interactivity:** no framework. Two scripts in `src/scripts/`
 - **Hosting:** Cloudflare Pages (Wrangler for dev/deploy)
 - **Build:** `npx astro build` → verify with `npx astro dev`
 
 ## Architecture
 
-### Dual-language, dual-rendering
+### One page, two languages
 
-| Route | Language | Components | Interactivity |
-|-------|----------|------------|---------------|
-| `/` (EN) | English | React `.tsx` for GlobalMap, Portfolio, Counter, ThemeToggle | Hydrated via `client:visible` / `client:load` |
-| `/ar/` (AR) | Arabic | Static `.astro` versions of the same components | No React hydration — pure server-rendered HTML + `<script>` |
-
-There is **no duplication on a single page**. EN uses React islands; AR uses Astro static components. Both share the same data layer and layout.
-
-### Key directories
+`/` (English) and `/ar/` (Arabic, RTL) both render `src/components/Home.astro` with a `lang` prop. The same markup serves desktop and mobile.
 
 ```
 src/
-├── components/     # .astro (static) + .tsx (React islands)
-├── data/           # TypeScript data files (work, credentials, experience, brands, etc.)
+├── components/     # Home.astro (the page), Icon.astro, AgentTools.astro (WebMCP)
+├── data/           # work, services, experience, credentials, brands, writing; home.ts gathers them per language
+├── scripts/        # home.ts (theme, menu, filter, map, portrait), line.ts (the gold line)
 ├── i18n/           # en.json, ar.json, ui.ts (t() helper + Lang type)
-├── layouts/        # BaseLayout.astro (single layout)
-├── pages/          # index.astro (EN), ar/index.astro (AR)
-└── styles/         # global.css (Tailwind v4 theme + animations)
-public/images/      # Static assets (profile, project screenshots, credentials, world-map SVGs)
+├── layouts/        # BaseLayout.astro (SEO, JSON-LD, fonts)
+├── pages/          # index.astro, ar/index.astro, 404.astro, api/mcp.ts
+└── styles/         # site.css
 ```
+
+Other components, `components/mobile/` and `styles/global.css` belong to the previous design and are not used.
+
+### The gold line
+
+`line.ts` draws one path through every `[data-via]` element, in document order, as the page scrolls. Move the line by moving those markers in `site.css`. After changing copy or spacing, check that it does not cross text in both languages and at phone width.
+
+### Text that lives in more than one place
+
+`src/data/*` and `src/i18n/en.json` feed the page, `/api/mcp` and `AgentTools.astro`. `public/llms.txt`, `public/llms-full.txt`, `public/humans.txt` and `public/.well-known/*` are separate copies: update them by hand.
 
 ### i18n pattern
 
@@ -43,50 +46,20 @@ public/images/      # Static assets (profile, project screenshots, credentials, 
 
 ## Conventions
 
-### Hydration directives
-- `client:load` — only for above-fold interactive components (ThemeToggle)
-- `client:visible` — for below-fold components (GlobalMap, Portfolio, Counter)
-- AR page uses zero React hydration — everything is `.astro` + inline `<script>`
-
-### Event listener cleanup pattern
-Components with `astro:after-swap` re-init use a cleanup array pattern:
-```js
-let _cleanups: (() => void)[] = [];
-function init() {
-  _cleanups.forEach(fn => fn());
-  _cleanups = [];
-  // ... add listeners, push cleanup fns to _cleanups
-}
-init();
-document.addEventListener('astro:after-swap', init);
-```
-
 ### Fonts
-- Google Fonts loaded via `<link rel="stylesheet">` in BaseLayout `<head>` (not CSS `@import`)
-- Plus Jakarta Sans (EN), Noto Sans Arabic (AR, conditional)
-- `display=swap` in the Google Fonts URL handles FOIT
+- Mona Sans (Latin) and Alexandria (Arabic) from Google Fonts, as a normal stylesheet in BaseLayout: the line is measured from laid-out text
 
-### CSS / Tailwind v4
-- Theme config in `src/styles/global.css` under `@theme inline { ... }`
-- CSS variables for colors, spacing, typography in `:root` / `.dark`
-- Dark mode via `.dark` class on `<html>`, toggled by ThemeToggle
-- Custom variant: `@custom-variant dark (&:is(.dark *))`
-- Scroll animations: `.animate-on-scroll` + IntersectionObserver adds `.is-visible`
+### Theme
+- `.dark` class on `<html>`, saved in `localStorage.theme`; dark is the default
+- Gold tokens: `--acc` text, `--fill`/`--onf` buttons, `--ln` the line
 
 ### Images
-- Project card images: use `width="640" height="360"` + `loading="lazy"`
-- Profile image via Astro `<Image>` component with `width={320} height={320}` + `loading="eager"`
-- Credential images via Astro `<Image>` with theme variants (light/dark)
+- `/images/*` is cached for a year: use a new file name when an image changes
+- Credential badges are imported from `src/assets`, so they are bundled
+- Add explicit `width`/`height` to `<img>` tags
 
-## Performance guidelines
-
-- Avoid CSS `@import` for external resources — use `<link>` tags
-- Always clean up IntersectionObservers (`.disconnect()`) and event listeners before re-init
-- React `useEffect` must return cleanup functions (not inside `.forEach`)
-- Cancel `requestAnimationFrame` on component unmount
-- Use `{ passive: true }` on scroll listeners that don't call `preventDefault()`
-- Avoid layout thrashing: set `display: block` before animating opacity/transform; use `transitionend` or timeout for hide
-- Add explicit `width`/`height` to `<img>` tags to prevent CLS
+### Motion
+- Respect `prefers-reduced-motion`; content must be readable without scripts running the animation
 
 ## Commands
 

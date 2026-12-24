@@ -3,6 +3,7 @@ import { getPortfolioProjects } from '../data/work.ts';
 import { experiences } from '../data/experience.ts';
 import { certifications, education } from '../data/credentials.ts';
 import { services } from '../data/services.ts';
+import en from '../i18n/en.json';
 
 const projectTags = [...new Set(getPortfolioProjects().flatMap(p => p.tags))].sort();
 
@@ -45,8 +46,8 @@ const serviceData = services.map(s => ({
 
 const profile = {
   name: 'Thabet Amer',
-  tagline: 'Technical Leader | Product & Cloud Architecture',
-  bio: 'Building scalable systems and leading product teams across 15+ countries. I bridge the gap between technical excellence and business outcomes, specializing in cloud-native solutions and AI-driven platforms.',
+  tagline: en.hero.tagline,
+  bio: en.hero.bio,
   yearsOfExperience: '15+',
   marketsServed: '20+',
   services: serviceData
@@ -77,7 +78,7 @@ const contact = {
         },
         {
           name: 'search_projects',
-          description: 'Filter portfolio projects by tag. Available tags: product, architecture, cloud, ai, devops, startups, saas, edtech, agritech, ict4d, gov.',
+          description: 'Filter portfolio projects by tag. Available tags: ai, strategy, product, architecture, cloud, devops, startups, saas, edtech, agritech, ict4d, gov.',
           inputSchema: {
             type: 'object',
             properties: {

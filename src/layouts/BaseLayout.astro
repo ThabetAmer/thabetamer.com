@@ -1,7 +1,7 @@
 ---
-import '../styles/global.css';
+import '../styles/site.css';
 import { getDir, type Lang } from '../i18n/ui';
-import ScrollToTop from '../components/ScrollToTop.astro';
+import en from '../i18n/en.json';
 import AgentTools from '../components/AgentTools.astro';
 
 interface Props {
@@ -15,9 +15,8 @@ const dir = getDir(lang);
 
 const siteURL = 'https://thabetamer.com';
 const canonicalURL = new URL(Astro.url.pathname, siteURL).href;
-const ogImage = `${siteURL}/og-image.png`;
-const altLang = lang === 'en' ? 'ar' : 'en';
-const altURL = lang === 'en' ? `${siteURL}/ar/` : `${siteURL}/`;
+const ogImage = `${siteURL}/share-${lang}.png`;
+const fonts = 'https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=Alexandria:wght@300..900&display=swap';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -38,20 +37,20 @@ const jsonLd = {
       alternateName: ['Thabet J. Amer', 'ثابت عامر'],
       givenName: 'Thabet',
       familyName: 'Amer',
-      jobTitle: 'Technical Leader & Solutions Architect',
+      jobTitle: 'AI & Technology Strategy Leader',
       url: siteURL,
       mainEntityOfPage: { '@id': `${siteURL}/#profilepage` },
-      description: 'Technical leader with 15+ years of experience in software engineering, cloud infrastructure, DevOps, and product management.',
-      knowsAbout: ['Cloud Architecture', 'DevOps', 'Kubernetes', 'AWS', 'Terraform', 'CI/CD', 'Agile', 'Product Management', 'Technical Leadership', 'Solutions Architecture'],
+      description: en.meta.description,
+      knowsAbout: ['AI Strategy', 'Technology Strategy', 'AI Governance', 'Generative AI', 'AI Agents', 'Retrieval-Augmented Generation', 'Cloud Architecture', 'DevOps', 'Kubernetes', 'AWS', 'Terraform', 'CI/CD', 'Agile', 'Product Management', 'Technical Leadership', 'Solutions Architecture'],
       knowsLanguage: [
         { '@type': 'Language', name: 'English', alternateName: 'en' },
         { '@type': 'Language', name: 'Arabic', alternateName: 'ar' }
       ],
       hasOccupation: {
         '@type': 'Occupation',
-        name: 'Solutions Architect',
+        name: 'AI and Technology Strategist',
         occupationLocation: { '@type': 'City', name: 'Ramallah' },
-        skills: 'Cloud architecture, DevOps, Kubernetes, AWS, Terraform, CI/CD, technical leadership'
+        skills: 'AI strategy, technology strategy, AI governance, LLM integration, cloud architecture, DevOps, Kubernetes, AWS, Terraform, CI/CD, technical leadership'
       },
       nationality: { '@type': 'Country', name: 'Palestine' },
       address: {
@@ -127,7 +126,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="Thabet Amer" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#0c0c0c" />
 
     <!-- Canonical & Hreflang -->
     <link rel="canonical" href={canonicalURL} />
@@ -167,41 +166,10 @@ const jsonLd = {
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Google Fonts: non-blocking via print media trick -->
+    <!-- Fonts. A normal stylesheet, because the gold line is measured from the text. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      media="print"
-      onload="this.onload=null;this.media='all'"
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" />
-    </noscript>
-    {lang === 'ar' && (
-      <>
-        <link
-          rel="preload"
-          as="style"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&display=swap"
-        />
-        <link
-          rel="stylesheet"
-          media="print"
-          onload="this.onload=null;this.media='all'"
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&display=swap"
-        />
-        <noscript>
-          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&display=swap" />
-        </noscript>
-      </>
-    )}
+    <link rel="stylesheet" href={fonts} />
 
     <title>{title}</title>
 
@@ -217,38 +185,8 @@ const jsonLd = {
       })();
     </script>
   </head>
-  <body class="bg-background text-foreground min-h-screen antialiased">
+  <body class="site">
     <slot />
-    <ScrollToTop />
     <AgentTools />
-
-    <!-- Intersection Observer for scroll animations -->
-    <script is:inline>
-      var _scrollObserver;
-      function initScrollAnimations() {
-        if (_scrollObserver) _scrollObserver.disconnect();
-        _scrollObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                _scrollObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-        );
-
-        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-          _scrollObserver.observe(el);
-        });
-      }
-
-      // Initialize on page load
-      initScrollAnimations();
-
-      // Re-initialize on Astro page transitions
-      document.addEventListener('astro:after-swap', initScrollAnimations);
-    </script>
   </body>
 </html>

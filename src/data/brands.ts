@@ -1,131 +1,111 @@
-export type BrandSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
-
 export interface Brand {
   id: string;
   name: string;
-  logo: string;
   url: string;
-  size: BrandSize;
+  // One-colour (near-black) logo, inverted in dark mode. Without one, the name is shown as text.
+  // width/height are display sizes, balanced so every logo carries similar visual weight.
+  logo?: { src: string; width: number; height: number };
 }
 
 export const brands: Brand[] = [
   {
     id: 'apricot',
     name: 'Apricot International',
-    logo: 'https://logo.clearbit.com/apricot.com',
     url: 'https://apricotinternational.org',
-    size: 'lg'
+    logo: { src: '/images/brands/apricot.webp', width: 142, height: 40 }
   },
   {
     id: 'unblocked',
     name: 'Unblocked Brands',
-    logo: 'https://logo.clearbit.com/nft.co',
     url: 'https://www.nftco.com',
-    size: 'sm'
+    logo: { src: '/images/brands/unblocked.webp', width: 139, height: 34 }
   },
   {
     id: 'obi',
     name: 'OBI Digital',
-    logo: 'https://logo.clearbit.com/obidigital.com',
     url: 'https://www.obidigital.org',
-    size: 'md'
+    logo: { src: '/images/brands/obi.webp', width: 87, height: 67 }
   },
   {
     id: 'mercycorps',
-    name: 'Mercy Corps',
-    logo: 'https://logo.clearbit.com/mercycorps.org',
-    url: 'https://www.mercycorps.org',
-    size: 'xxl'
+    name: 'Prosper Global (formerly Mercy Corps)',
+    url: 'https://www.prosperglobal.org',
+    logo: { src: '/images/brands/mercy-corps.webp', width: 167, height: 35 }
   },
   {
     id: 'dtglobal',
     name: 'DT Global',
-    logo: 'https://logo.clearbit.com/dt-global.com',
     url: 'https://dt-global.com',
-    size: 'sm'
+    logo: { src: '/images/brands/dt-global.webp', width: 168, height: 38 }
   },
   {
     id: 'care',
     name: 'CARE International',
-    logo: 'https://logo.clearbit.com/care.org',
     url: 'https://www.care.org',
-    size: 'lg'
+    logo: { src: '/images/brands/care.webp', width: 125, height: 41 }
   },
   {
     id: 'irc',
     name: 'IRC',
-    logo: 'https://logo.clearbit.com/rescue.org',
     url: 'https://www.rescue.org',
-    size: 'lg'
+    logo: { src: '/images/brands/irc.webp', width: 51, height: 74 }
   },
   {
     id: 'hunter-douglas',
     name: 'Hunter Douglas North America',
-    logo: 'https://logo.clearbit.com/hunterdouglas.com',
     url: 'https://www.hunterdouglas.com',
-    size: 'md'
+    logo: { src: '/images/brands/hunter-douglas.webp', width: 168, height: 24 }
   },
   {
     id: 'cambridge',
     name: 'Cambridge Education',
-    logo: 'https://logo.clearbit.com/camb-ed.com',
-    url: 'https://www.camb-ed.com',
-    size: 'lg'
+    url: 'https://www.camb-ed.com'
   },
   {
     id: 'abt',
-    name: 'Abt Associates',
-    logo: 'https://logo.clearbit.com/abtassociates.com',
-    url: 'https://www.abtassociates.com',
-    size: 'sm'
+    name: 'Abt Global',
+    url: 'https://www.abtglobal.com',
+    logo: { src: '/images/brands/abt.webp', width: 68, height: 68 }
   },
   {
     id: 'dai',
     name: 'DAI',
-    logo: 'https://logo.clearbit.com/dai.com',
     url: 'https://www.dai.com',
-    size: 'lg'
+    logo: { src: '/images/brands/dai.webp', width: 128, height: 32 }
   },
   {
     id: 'souktel',
     name: 'Souktel',
-    logo: 'https://logo.clearbit.com/souktel.com',
     url: 'https://www.souktel.org',
-    size: 'xxl'
+    logo: { src: '/images/brands/souktel.webp', width: 155, height: 38 }
   },
   {
     id: 'konektid',
     name: 'Konektid',
-    logo: 'https://logo.clearbit.com/konektid.com',
     url: 'https://www.konektid.com',
-    size: 'md'
+    logo: { src: '/images/brands/konektid.webp', width: 125, height: 25 }
   },
   {
     id: 'cnfa',
     name: 'CNFA',
-    logo: 'https://logo.clearbit.com/cnfa.org',
     url: 'https://www.cnfa.org',
-    size: 'md'
+    logo: { src: '/images/brands/cnfa.webp', width: 117, height: 56 }
   },
   {
     id: 'unodc',
     name: 'UNODC',
-    logo: 'https://logo.clearbit.com/unodc.org',
-    url: 'https://www.unodc.org',
-    size: 'lg'
+    url: 'https://www.unodc.org'
   },
   {
     id: 'ibtci',
     name: 'IBTCI',
-    logo: 'https://logo.clearbit.com/ibtci.com',
     url: 'https://www.ibtci.com',
-    size: 'xs'
+    logo: { src: '/images/brands/ibtci.webp', width: 64, height: 64 }
   },
   {
     id: 'iqvia',
     name: 'IQVIA',
-    logo: 'https://logo.clearbit.com/iqvia.com',
     url: 'https://www.iqvia.com',
-    size: 'xs'
+    logo: { src: '/images/brands/iqvia.webp', width: 168, height: 30 }
   }
 ];

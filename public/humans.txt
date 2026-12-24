@@ -1,12 +1,11 @@
 /* TEAM */
 Name: Thabet Amer
-Role: Technical Leader & Solutions Architect
+Role: AI & Technology Strategy Leader
 Site: https://thabetamer.com
 Location: United States
 
 /* TECHNOLOGY */
 Framework: Astro
-Styling: Tailwind CSS
-UI Library: React
+Styling: CSS
 Hosting: Cloudflare Pages
 Language: TypeScript

@@ -6,6 +6,7 @@ import type { ProjectTag } from '../../data/work';
 import { experiences } from '../../data/experience';
 import { certifications, education } from '../../data/credentials';
 import { services } from '../../data/services';
+import en from '../../i18n/en.json';
 
 // ---------------------------------------------------------------------------
 // CORS
@@ -41,8 +42,8 @@ function err(id: string | number | null, code: number, message: string): Respons
 function profileData() {
   return {
     name: 'Thabet Amer',
-    tagline: 'Technical Leader | Product & Cloud Architecture',
-    bio: 'Building scalable systems and leading product teams across 15+ countries. I bridge the gap between technical excellence and business outcomes, specializing in cloud-native solutions and AI-driven platforms.',
+    tagline: en.hero.tagline,
+    bio: en.hero.bio,
     yearsOfExperience: '15+',
     marketsServed: '20+',
     services: services.map(s => ({ title: s.title.en, detail: s.detail.en, offerings: s.subservices.en, engagement: s.engagement.en })),
@@ -126,7 +127,7 @@ function contactData() {
 // Tool definitions
 // ---------------------------------------------------------------------------
 
-const VALID_TAGS: ProjectTag[] = ['product', 'architecture', 'cloud', 'ai', 'devops', 'startups', 'saas', 'edtech', 'agritech', 'ict4d', 'gov'];
+const VALID_TAGS: ProjectTag[] = ['ai', 'strategy', 'product', 'architecture', 'cloud', 'devops', 'startups', 'saas', 'edtech', 'agritech', 'ict4d', 'gov'];
 
 const TOOLS = [
   {
@@ -141,7 +142,7 @@ const TOOLS = [
   },
   {
     name: 'search_projects_by_tag',
-    description: 'Filter portfolio projects by tag. Available tags: product, architecture, cloud, ai, devops, startups, saas, edtech, agritech, ict4d, gov.',
+    description: 'Filter portfolio projects by tag. Available tags: ai, strategy, product, architecture, cloud, devops, startups, saas, edtech, agritech, ict4d, gov.',
     inputSchema: {
       type: 'object',
       properties: {

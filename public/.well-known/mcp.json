@@ -2,7 +2,7 @@
   "mcpServers": {
     "thabetamer-portfolio": {
       "url": "https://thabetamer.com/api/mcp",
-      "description": "Portfolio MCP server for Thabet Amer — Technical Leader & Solutions Architect. Query projects, experience, certifications, and contact info.",
+      "description": "Portfolio MCP server for Thabet Amer — AI & Technology Strategy Leader. Query projects, experience, certifications, and contact info.",
       "transport": "streamable-http",
       "protocolVersion": "2025-11-25"
     }
