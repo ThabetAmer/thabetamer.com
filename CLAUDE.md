@@ -46,6 +46,8 @@ Other components, `components/mobile/` and `styles/global.css` belong to the pre
 
 ## Conventions
 
+Read `DESIGN.md` before changing how anything looks, and update it when a token or component changes.
+
 ### Fonts
 - Mona Sans (Latin) and Alexandria (Arabic) from Google Fonts, as a normal stylesheet in BaseLayout: the line is measured from laid-out text
 
